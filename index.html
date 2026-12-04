@@ -102,27 +102,10 @@
     border:1.5px solid var(--line);box-shadow:var(--shadow);text-decoration:none;
     font-size:13px;font-weight:600}
 
-  /* ---------- other works ---------- */
-  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
-  .work{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.94);
-    border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow);
-    transition:transform .16s,box-shadow .16s}
-  .work:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(38,49,61,.13)}
-  .work img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e9e7e1}
-  .work-body{padding:12px 14px 14px}
-  .work-title{font-size:13.5px;font-weight:600;line-height:1.4;margin:0 0 6px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .work-meta{font-size:11.5px;color:var(--sub)}
-  .work-tag{font-size:10px;font-weight:700;color:var(--orange);background:var(--orange-soft);
-    padding:2px 7px;border-radius:12px;margin-right:6px}
-  .work-alls{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-
-  /* ---------- contact / footer ---------- */
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-  .btn-solid{display:inline-flex;align-items:center;justify-content:center;min-height:46px;
-    padding:0 20px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;
-    font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(38,49,61,.2)}
-  footer{text-align:center;color:var(--sub);font-size:11.5px;margin-top:38px;
+  /* ---------- feedback / footer ---------- */
+  .feedback-row{display:flex;justify-content:center;margin-top:30px;padding-top:22px;
+    border-top:1px solid var(--line)}
+  footer{text-align:center;color:var(--sub);font-size:11.5px;margin-top:24px;
     padding-top:18px;border-top:1px solid var(--line);line-height:1.9}
   footer a{color:var(--water);text-decoration:none}
 
@@ -144,8 +127,7 @@
     <a class="brand" href="#top"><img src="support-icon.jpg" alt=""> Steady Hand Dev</a>
     <div class="nav-links">
       <a href="#app">The App</a>
-      <a href="#works">Other Works</a>
-      <a href="#contact">Contact</a>
+      <a href="support.html">Feedback &amp; support</a>
     </div>
   </nav>
 
@@ -203,54 +185,8 @@
         <a class="btn-ghost" href="https://www.youtube.com/@SteadyHandDev" target="_blank" rel="noopener">YouTube channel ↗</a>
       </div>
     </div>
-  </section>
 
-  <!-- ============ OTHER WORKS ============ -->
-  <section class="section" id="works">
-    <p class="eyebrow">Selected work</p>
-    <h2>My other projects</h2>
-    <p class="lede">Unity, VR and game prototypes from over the years. Most of these have been up on YouTube for a while — the videos below link to my original channel where the views live.</p>
-
-    <div class="works">
-      <a class="work" href="https://www.youtube.com/watch?v=oOvb4UQ7IhQ" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/oOvb4UQ7IhQ/hqdefault.jpg" alt="VR Fire Extinguisher Training" loading="lazy">
-        <div class="work-body"><p class="work-title">VR Fire Extinguisher Training</p><div class="work-meta"><span class="work-tag">Unity · VR</span>3.6k views</div></div>
-      </a>
-      <a class="work" href="https://www.youtube.com/watch?v=-UOlqj08R2o" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/-UOlqj08R2o/hqdefault.jpg" alt="Riding Experience" loading="lazy">
-        <div class="work-body"><p class="work-title">Riding Experience — Oculus Quest 2/3</p><div class="work-meta"><span class="work-tag">Unity · VR</span>1.1k views</div></div>
-      </a>
-      <a class="work" href="https://www.youtube.com/watch?v=8InWWl326v4" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/8InWWl326v4/hqdefault.jpg" alt="Twisted Path" loading="lazy">
-        <div class="work-body"><p class="work-title">Twisted Path</p><div class="work-meta"><span class="work-tag">Unity</span>674 views</div></div>
-      </a>
-      <a class="work" href="https://www.youtube.com/watch?v=DXcNSYGTaXc" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/DXcNSYGTaXc/hqdefault.jpg" alt="VR Machining Equipment Tutorial" loading="lazy">
-        <div class="work-body"><p class="work-title">VR Machining Equipment Tutorial</p><div class="work-meta"><span class="work-tag">Unity · VR</span>551 views</div></div>
-      </a>
-      <a class="work" href="https://www.youtube.com/watch?v=ZaXzbRc-Ky0" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/ZaXzbRc-Ky0/hqdefault.jpg" alt="VR Motor" loading="lazy">
-        <div class="work-body"><p class="work-title">VR Motor — Oculus Quest 2/3</p><div class="work-meta"><span class="work-tag">Unity · VR</span>456 views</div></div>
-      </a>
-      <a class="work" href="https://www.youtube.com/watch?v=CK_4GrQMyvw" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/CK_4GrQMyvw/hqdefault.jpg" alt="Boat in storm" loading="lazy">
-        <div class="work-body"><p class="work-title">Boat in Storm</p><div class="work-meta"><span class="work-tag">Unity · VR</span>118 views</div></div>
-      </a>
-    </div>
-
-    <div class="work-alls">
-      <a class="btn-ghost" href="https://www.youtube.com/@leoliu3094" target="_blank" rel="noopener">All 24 videos on YouTube ↗</a>
-      <a class="btn-ghost" href="https://www.upwork.com/freelancers/~01a559063720712d29" target="_blank" rel="noopener">Hire me on Upwork ↗</a>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="section" id="contact">
-    <p class="eyebrow">Say hello</p>
-    <h2>Working on something?</h2>
-    <p class="lede">Unity, VR, mobile prototypes — I take on small, well-defined projects. Drop me a line on Upwork, or tell me what's hard about learning Chinese.</p>
-    <div class="cta-row">
-      <a class="btn-solid" href="https://www.upwork.com/freelancers/~01a559063720712d29" target="_blank" rel="noopener">Upwork profile ↗</a>
+    <div class="feedback-row">
       <a class="btn-ghost" href="support.html">Feedback &amp; support</a>
     </div>
   </section>
