@@ -83,21 +83,9 @@
   .promise p:last-child{margin-bottom:0}
   .promise b{color:var(--ink);font-weight:600}
 
-  /* app screenshots strip */
+  /* section label */
   .strip-label{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
     color:var(--sub);margin:0 0 12px}
-  .carousel{position:relative;margin:0 0 32px}
-  .slides{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
-    scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:4px 2px 6px}
-  .slides::-webkit-scrollbar{display:none}
-  .shot{flex:0 0 auto;width:200px;scroll-snap-align:start}
-  .shot-frame{aspect-ratio:886/1920;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#e9e7e1}
-  .shot-frame img{width:100%;height:100%;object-fit:cover;display:block}
-  .shot-cap{font-size:11.5px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.4}
-  .c-btn{position:absolute;top:180px;width:38px;height:38px;border:none;border-radius:50%;
-    background:rgba(255,255,255,.94);color:var(--ink);font-size:20px;line-height:1;
-    cursor:pointer;box-shadow:0 6px 20px rgba(38,49,61,.18);z-index:2}
-  .c-btn.prev{left:-10px} .c-btn.next{right:-10px}
 
   /* video */
   .video-card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:18px;
@@ -125,8 +113,6 @@
     .hc-btn{top:180px}
     .promise{padding:22px}
     .promise .lead{font-size:18px}
-    .shot{width:170px}
-    .c-btn{top:150px}
     .badge{flex:1 1 100%;min-width:0}
   }
 </style>
@@ -200,16 +186,32 @@
 
     <!-- app screenshots -->
     <p class="strip-label">Inside the app</p>
-    <div class="carousel" aria-label="App screenshots">
-      <div class="slides" id="slides">
-        <div class="shot"><div class="shot-frame"><img src="assets/shots/01-scene.jpg" alt="Watercolor travel scene" loading="lazy"></div><div class="shot-cap">Watercolor scenes from real places</div></div>
-        <div class="shot"><div class="shot-frame"><img src="assets/shots/02-pronunciation.jpg" alt="Pronunciation slider" loading="lazy"></div><div class="shot-cap">Drag the slider, hear each sound</div></div>
-        <div class="shot"><div class="shot-frame"><img src="assets/shots/03-word-card.jpg" alt="Word card" loading="lazy"></div><div class="shot-cap">Native audio + pinyin for every word</div></div>
-        <div class="shot"><div class="shot-frame"><img src="assets/shots/04-painting.jpg" alt="Painting interaction" loading="lazy"></div><div class="shot-cap">Paint the scene with what you learned</div></div>
-        <div class="shot"><div class="shot-frame"><img src="assets/shots/05-collection.jpg" alt="Collection gallery" loading="lazy"></div><div class="shot-cap">Hidden gems and collectibles</div></div>
+    <div class="hero-carousel" id="appCarousel" aria-label="App screenshots">
+      <div class="hero-slides" id="appSlides">
+        <div class="hero-slide">
+          <img src="assets/shots/01-scene.jpg" alt="Watercolor travel scene" loading="lazy">
+          <div class="cap"><h2>Watercolor scenes</h2><p>Real places in China, painted by hand.</p></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/shots/02-pronunciation.jpg" alt="Pronunciation slider" loading="lazy">
+          <div class="cap"><h2>Pronunciation slider</h2><p>Drag it, hear each sound one by one.</p></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/shots/03-word-card.jpg" alt="Word card" loading="lazy">
+          <div class="cap"><h2>Every word, out loud</h2><p>Native audio and pinyin on every card.</p></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/shots/04-painting.jpg" alt="Painting interaction" loading="lazy">
+          <div class="cap"><h2>Paint what you learned</h2><p>Fill the scene as you go.</p></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/shots/05-collection.jpg" alt="Collection gallery" loading="lazy">
+          <div class="cap"><h2>Hidden gems</h2><p>Collect the little details in every scene.</p></div>
+        </div>
       </div>
-      <button class="c-btn prev" id="prev" aria-label="Scroll left">‹</button>
-      <button class="c-btn next" id="next" aria-label="Scroll right">›</button>
+      <button class="hc-btn prev" id="appPrev" aria-label="Previous">‹</button>
+      <button class="hc-btn next" id="appNext" aria-label="Next">›</button>
+      <div class="hc-dots" id="appDots"></div>
     </div>
 
     <div class="video-card">
@@ -233,48 +235,40 @@
 </div>
 
 <script>
-  /* hero scene carousel */
-  var hs = document.getElementById('heroSlides');
-  var hdots = document.getElementById('hcDots');
-  var hn = hs.children.length;
-  var hi = 0;
-  for (var i=0;i<hn;i++){
-    var d=document.createElement('button');
-    d.className='hc-dot'+(i===0?' on':'');
-    d.setAttribute('aria-label','Scene '+(i+1));
-    (function(n){ d.addEventListener('click',function(){ hgo(n); }); })(i);
-    hdots.appendChild(d);
+  /* shared full-width carousel */
+  function setupCarousel(slidesId, dotsId, prevId, nextId, label, interval){
+    var el = document.getElementById(slidesId);
+    var dots = document.getElementById(dotsId);
+    if (!el || !dots) return;
+    var n = el.children.length;
+    var idx = 0;
+    for (var i=0;i<n;i++){
+      var d = document.createElement('button');
+      d.className = 'hc-dot' + (i===0?' on':'');
+      d.setAttribute('aria-label', label + ' ' + (i+1));
+      (function(k){ d.addEventListener('click',function(){ go(k); }); })(i);
+      dots.appendChild(d);
+    }
+    function sync(){
+      for (var j=0;j<dots.children.length;j++) dots.children[j].classList.toggle('on', j===idx);
+    }
+    function go(k){
+      idx = (k+n)%n;
+      el.scrollTo({left: idx*el.clientWidth, behavior:'smooth'});
+      sync();
+    }
+    var pv = document.getElementById(prevId);
+    var nx = document.getElementById(nextId);
+    if (pv) pv.addEventListener('click',function(){ go(idx-1); });
+    if (nx) nx.addEventListener('click',function(){ go(idx+1); });
+    el.addEventListener('scroll',function(){
+      var k = Math.round(el.scrollLeft/el.clientWidth);
+      if (k!==idx && k>=0 && k<n){ idx=k; sync(); }
+    });
+    setInterval(function(){ go(idx+1); }, interval);
   }
-  function hgo(n){
-    hi=(n+hn)%hn;
-    hs.scrollTo({left:hi*hs.clientWidth,behavior:'smooth'});
-    syncDots();
-  }
-  function syncDots(){
-    for (var j=0;j<hdots.children.length;j++) hdots.children[j].classList.toggle('on',j===hi);
-  }
-  document.getElementById('hcPrev').addEventListener('click',function(){hgo(hi-1);});
-  document.getElementById('hcNext').addEventListener('click',function(){hgo(hi+1);});
-  hs.addEventListener('scroll',function(){
-    var n=Math.round(hs.scrollLeft/hs.clientWidth);
-    if(n!==hi && n>=0 && n<hn){ hi=n; syncDots(); }
-  });
-  setInterval(function(){hgo(hi+1);},5500);
-
-  /* app screenshot strip */
-  var slides = document.getElementById('slides');
-  var step = function(){
-    var s = slides.querySelector('.shot');
-    return s ? s.getBoundingClientRect().width + 14 : 200;
-  };
-  document.getElementById('prev').addEventListener('click',function(){slides.scrollBy({left:-step(),behavior:'smooth'});});
-  document.getElementById('next').addEventListener('click',function(){slides.scrollBy({left: step(),behavior:'smooth'});});
-  var auto = setInterval(function(){
-    if (slides.scrollLeft + slides.clientWidth >= slides.scrollWidth - 4) slides.scrollTo({left:0,behavior:'smooth'});
-    else slides.scrollBy({left:step(),behavior:'smooth'});
-  },4500);
-  slides.addEventListener('pointerdown',function(){clearInterval(auto);});
-  slides.addEventListener('wheel',function(){clearInterval(auto);},{passive:true});
+  setupCarousel('heroSlides','hcDots','hcPrev','hcNext','Scene',5500);
+  setupCarousel('appSlides','appDots','appPrev','appNext','App screen',5500);
 </script>
 </body>
 </html>
