@@ -8,7 +8,7 @@
 <style>
   :root{
     --paper:#fbfaf7; --ink:#26313d; --sub:#5f6b78; --line:#e6e1d7;
-    --water:#5b8fb9; --water-soft:#e8f1f7; --orange:#d97536; --orange-soft:#fbeade;
+    --water:#5b8fb9; --water-soft:#e8f1f7; --orange:#d97536;
     --shadow:0 8px 28px rgba(38,49,61,.08);
   }
   *{box-sizing:border-box}
@@ -20,7 +20,7 @@
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
     line-height:1.65;padding:0 20px 40px}
-  .wrap{max-width:1000px;margin:0 auto}
+  .wrap{max-width:980px;margin:0 auto}
   a{color:var(--water)}
 
   nav{display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -31,12 +31,10 @@
   .nav-links a{color:var(--sub);text-decoration:none;font-weight:600}
   .nav-links a:hover{color:var(--water)}
 
+  h1{font-size:42px;line-height:1.18;margin:0 0 14px;letter-spacing:-.5px;max-width:760px}
   .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
     color:var(--orange);margin:0 0 10px}
-  h1{font-size:42px;line-height:1.18;margin:0 0 14px;letter-spacing:-.5px;max-width:760px}
-  .lede{color:var(--sub);font-size:16px;margin:0 0 8px;max-width:680px;line-height:1.7}
-  .status{display:inline-block;font-size:11.5px;font-weight:600;color:var(--water);
-    background:var(--water-soft);padding:4px 11px;border-radius:20px;margin:12px 0 20px}
+  .lede{color:var(--sub);font-size:16px;margin:0 0 22px;max-width:680px;line-height:1.7}
 
   /* store badges */
   .store-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 34px}
@@ -52,42 +50,35 @@
     box-shadow:var(--shadow);cursor:default;opacity:.75}
   .badge.soon svg{fill:var(--sub)}
   .badge.soon strong{font-size:15px}
-  .demo-link{font-size:12.5px;color:var(--water);text-decoration:none;font-weight:600;margin-left:4px}
-  .demo-link:hover{text-decoration:underline}
 
-  /* hero scene banner */
-  .hero-scene{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
-    margin:0 0 40px;background:#e9e7e1}
-  .hero-scene img{width:100%;display:block;max-height:460px;object-fit:cover;object-position:center 42%}
-  .hero-scene .cap{position:absolute;left:22px;bottom:18px;color:#fff;font-size:15px;
-    font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.55);letter-spacing:.2px}
-
-  /* journey section */
-  .section-head{text-align:center;margin-bottom:26px}
-  .section-head h2{font-size:28px;margin:0 0 8px;letter-spacing:-.2px}
-  .section-head p{color:var(--sub);font-size:15px;margin:0 auto;max-width:620px}
-
-  .journey{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:18px}
-  .scene-card{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:18px;
-    overflow:hidden;box-shadow:var(--shadow)}
-  .scene-card img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:center 35%}
-  .scene-body{padding:14px 18px 16px}
-  .scene-body h3{font-size:15px;margin:0 0 3px;font-weight:600}
-  .scene-body p{font-size:12.5px;color:var(--sub);margin:0}
-  .scene-body .cn{font-size:12px;color:var(--orange);font-weight:600;display:block;margin-top:6px}
-
-  /* alley wide strip */
-  .alley-strip{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
-    margin:18px 0 36px;background:#e9e7e1}
-  .alley-strip img{width:100%;display:block;max-height:300px;object-fit:cover;object-position:center 45%}
-  .alley-strip .cap{position:absolute;left:22px;bottom:16px;color:#fff;font-size:14px;
-    font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+  /* ===== hero scene carousel ===== */
+  .hero-carousel{position:relative;margin:0 0 34px;border-radius:20px;overflow:hidden;
+    box-shadow:var(--shadow);background:#e9e7e1}
+  .hero-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    -ms-overflow-style:none;scroll-behavior:smooth}
+  .hero-slides::-webkit-scrollbar{display:none}
+  .hero-slide{min-width:100%;scroll-snap-align:center;position:relative;background:#e9e7e1}
+  .hero-slide img{width:100%;height:440px;object-fit:cover;object-position:center 40%;display:block}
+  .hero-slide .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,28,38,.84) 0%,rgba(20,28,38,.2) 45%,transparent 72%)}
+  .hero-slide .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 32px 30px;color:#fff;text-align:center}
+  .hero-slide .cap h2{font-size:27px;line-height:1.3;margin:0 0 6px;font-weight:600;letter-spacing:.2px}
+  .hero-slide .cap p{font-size:14px;margin:0;opacity:.92}
+  .hero-slide .cap .cn{font-size:12.5px;color:#f6c9a8;margin-top:8px;letter-spacing:1px}
+  .hc-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;
+    border:none;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);
+    font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:3}
+  .hc-btn.prev{left:14px} .hc-btn.next{right:14px}
+  .hc-dots{position:absolute;top:16px;left:50%;transform:translateX(-50%);
+    display:flex;gap:7px;z-index:3}
+  .hc-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);
+    border:none;padding:0;cursor:pointer}
+  .hc-dot.on{background:var(--orange);width:18px;border-radius:5px}
 
   /* promise copy block */
   .promise{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;
-    padding:26px 30px;box-shadow:var(--shadow);margin:0 0 36px}
-  .promise h2{font-size:22px;margin:0 0 12px;line-height:1.35}
-  .promise p{font-size:14.5px;color:var(--sub);margin:0 0 10px;line-height:1.8}
+    padding:30px 34px;box-shadow:var(--shadow);margin:0 0 36px}
+  .promise .lead{font-size:21px;line-height:1.55;margin:0 0 18px;font-weight:600;letter-spacing:-.2px}
+  .promise p{font-size:15px;color:var(--sub);margin:0 0 12px;line-height:1.85}
   .promise p:last-child{margin-bottom:0}
   .promise b{color:var(--ink);font-weight:600}
 
@@ -112,14 +103,14 @@
     overflow:hidden;box-shadow:var(--shadow);margin:0 0 32px}
   .video-frame{position:relative;aspect-ratio:16/9;background:#26313d}
   .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video-meta{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .video-meta{padding:14px 18px}
   .video-meta strong{font-size:14px}
+
+  .feedback-row{display:flex;justify-content:center;margin-top:10px;padding-top:22px;border-top:1px solid var(--line)}
   .btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:40px;
     padding:0 15px;border-radius:11px;background:#fff;color:var(--ink);
     border:1.5px solid var(--line);box-shadow:var(--shadow);text-decoration:none;
     font-size:13px;font-weight:600}
-
-  .feedback-row{display:flex;justify-content:center;margin-top:10px;padding-top:22px;border-top:1px solid var(--line)}
   footer{text-align:center;color:var(--sub);font-size:11.5px;margin-top:24px;
     padding-top:18px;border-top:1px solid var(--line);line-height:1.9}
   footer a{color:var(--water);text-decoration:none}
@@ -127,12 +118,14 @@
   @media(max-width:640px){
     h1{font-size:30px}
     .lede{font-size:15px}
-    .journey{grid-template-columns:1fr}
-    .promise{padding:20px}
+    .hero-slide img{height:340px}
+    .hero-slide .cap h2{font-size:19px}
+    .hero-slide .cap{padding:18px 20px 22px}
+    .promise{padding:22px}
+    .promise .lead{font-size:18px}
     .shot{width:170px}
     .c-btn{top:150px}
     .badge{flex:1 1 100%;min-width:0}
-    .hero-scene img{max-height:300px}
   }
 </style>
 </head>
@@ -150,8 +143,7 @@
   <section id="app">
     <p class="eyebrow">Real Chinese · China travel companion</p>
     <h1>Your first day in Beijing, in Chinese.</h1>
-    <p class="lede">From landing at the airport to ordering a proper bowl of noodles — learn the words you'll actually hear and use, one real scene at a time.</p>
-    <span class="status">● Google Play live · iOS coming soon</span>
+    <p class="lede">从落地北京到亲手点一碗炸酱面，从帝王宫殿到街边小巷——沉浸式体验 China Travel。</p>
 
     <div class="store-row">
       <a class="badge" href="https://play.google.com/store/apps/details?id=com.SteadyHandDev.RealChinese&amp;referrer=utm_source%3Dportfolio%26utm_medium%3Dwebsite%26utm_campaign%3Dhomepage" target="_blank" rel="noopener">
@@ -162,67 +154,52 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.5-.1-2.8.9-3.6.9-.8 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3.1-.7s1.8.7 3.1.7c1.3 0 2.1-1.1 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.5-4zM14.1 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.9-1 3 1 .1 2.1-.5 2.8-1.4z"/></svg>
         <span class="badge-txt"><small>COMING SOON</small><strong>App Store</strong></span>
       </span>
-      <a class="demo-link" href="https://www.youtube.com/watch?v=pI4TfCLm7Xc" target="_blank" rel="noopener">Watch the demo ↗</a>
     </div>
 
-    <!-- hero scene: palace -->
-    <div class="hero-scene">
-      <img src="assets/scenes/palace.webp" alt="Watercolor illustration of the Forbidden City" loading="eager">
-      <div class="cap">From imperial palaces to backstreet alleys</div>
-    </div>
-
-    <!-- journey -->
-    <div class="section-head">
-      <h2>A whole trip, in four scenes.</h2>
-      <p>The moments every traveler meets — each one painted by hand, each one with the Chinese you'll actually need.</p>
-    </div>
-
-    <div class="journey">
-      <div class="scene-card">
-        <img src="assets/scenes/subway.webp" alt="Buying a subway ticket in Beijing" loading="lazy">
-        <div class="scene-body">
-          <h3>Get on the right train.</h3>
-          <p>Buy a ticket, read the line map, find your stop.</p>
-          <span class="cn">买票 · 东直门 · 地铁</span>
+    <!-- ===== HERO SCENE CAROUSEL ===== -->
+    <div class="hero-carousel" aria-label="Travel scenes">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide">
+          <img src="assets/scenes/palace.webp" alt="Forbidden City" loading="eager">
+          <div class="overlay"></div>
+          <div class="cap"><h2>From imperial palaces</h2><p>金瓦红墙，走进真正的中国</p><div class="cn">故宫 · 帝王宫殿</div></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/scenes/subway.webp" alt="Subway ticket" loading="lazy">
+          <div class="overlay"></div>
+          <div class="cap"><h2>Get on the right train.</h2><p>买票、看线路、找到你的站</p><div class="cn">买票 · 东直门 · 地铁</div></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/scenes/ask-help.webp" alt="Asking for help" loading="lazy">
+          <div class="overlay"></div>
+          <div class="cap"><h2>Ask when you're stuck.</h2><p>卡住了？开口就会有人帮你</p><div class="cn">请问 · 帮忙 · 谢谢</div></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/scenes/order.webp" alt="Ordering noodles" loading="lazy">
+          <div class="overlay"></div>
+          <div class="cap"><h2>Order what you actually want.</h2><p>指着菜单说出来，面就来了</p><div class="cn">我想吃这个 · 面条 · 辣子</div></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/scenes/pay.webp" alt="Paying by phone" loading="lazy">
+          <div class="overlay"></div>
+          <div class="cap"><h2>Pay like a local.</h2><p>扫码、确认，搞定</p><div class="cn">扫码 · 结账 · 多少钱</div></div>
+        </div>
+        <div class="hero-slide">
+          <img src="assets/scenes/alley.webp" alt="Food street" loading="lazy">
+          <div class="overlay"></div>
+          <div class="cap"><h2>To backstreet alleys.</h2><p>烟火气里，藏着中国日常的细节</p><div class="cn">美食巷子 · 文化彩蛋</div></div>
         </div>
       </div>
-      <div class="scene-card">
-        <img src="assets/scenes/ask-help.webp" alt="Asking a shopkeeper for help" loading="lazy">
-        <div class="scene-body">
-          <h3>Ask when you're stuck.</h3>
-          <p>Phone dying? Need a hand? Just open your mouth.</p>
-          <span class="cn">请问 · 帮忙 · 谢谢</span>
-        </div>
-      </div>
-      <div class="scene-card">
-        <img src="assets/scenes/order.webp" alt="Ordering noodles at a local restaurant" loading="lazy">
-        <div class="scene-body">
-          <h3>Order what you actually want.</h3>
-          <p>Point at the menu, say it out loud, get your noodles.</p>
-          <span class="cn">我想吃这个 · 面条 · 辣子</span>
-        </div>
-      </div>
-      <div class="scene-card">
-        <img src="assets/scenes/pay.webp" alt="Paying with a phone at a shop" loading="lazy">
-        <div class="scene-body">
-          <h3>Pay like a local.</h3>
-          <p>Scan, confirm, done. No cash, no awkward moments.</p>
-          <span class="cn">扫码 · 结账 · 多少钱</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="alley-strip">
-      <img src="assets/scenes/alley.webp" alt="A watercolor street of Beijing food shops" loading="lazy">
-      <div class="cap">...and the little things hiding in everyday life</div>
+      <button class="hc-btn prev" id="hcPrev" aria-label="Previous">‹</button>
+      <button class="hc-btn next" id="hcNext" aria-label="Next">›</button>
+      <div class="hc-dots" id="hcDots"></div>
     </div>
 
     <!-- promise copy -->
     <div class="promise">
-      <h2>Built for the moment you're actually there.</h2>
-      <p>From the second you land in Beijing to the first bowl of zhajiang noodles you order yourself — from golden imperial palaces to the steam rising off a backstreet food stall — this is China travel, experienced rather than explained.</p>
-      <p>In every common scene, we've gathered the <b>words and sentences you'll hear and use</b>, plus the small cultural details that hide in everyday Chinese life.</p>
-      <p>Whether you're <b>planning to come</b>, <b>already here</b>, or <b>back home remembering it</b> — this app helps you understand China a little better.</p>
+      <p class="lead">从落地的那一刻，到端起一碗地道的炸酱面。<br>每一个场景，都替你准备好了。</p>
+      <p>每个常见场景里，你可能会听到、会用到的<b>词语和句子</b>，我们都替你准备好了；还有藏在中国日常生活中的<b>文化细节</b>，等你慢慢发现。</p>
+      <p>无论你是<b>想来</b>、<b>正在</b>，还是<b>已经来过</b>中国——这个应用，都能帮你更懂中国。</p>
     </div>
 
     <!-- app screenshots -->
@@ -245,10 +222,7 @@
           loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen></iframe>
       </div>
-      <div class="video-meta">
-        <div><strong>China Travel: Learn Chinese Through Hidden Gems</strong></div>
-        <a class="btn-ghost" href="https://www.youtube.com/@SteadyHandDev" target="_blank" rel="noopener">YouTube channel ↗</a>
-      </div>
+      <div class="video-meta"><strong>China Travel: Learn Chinese Through Hidden Gems</strong></div>
     </div>
 
     <div class="feedback-row">
@@ -263,19 +237,48 @@
 </div>
 
 <script>
-  const slides = document.getElementById('slides');
-  const step = () => {
-    const s = slides.querySelector('.shot');
+  /* hero scene carousel */
+  var hs = document.getElementById('heroSlides');
+  var hdots = document.getElementById('hcDots');
+  var hn = hs.children.length;
+  var hi = 0;
+  for (var i=0;i<hn;i++){
+    var d=document.createElement('button');
+    d.className='hc-dot'+(i===0?' on':'');
+    d.setAttribute('aria-label','Scene '+(i+1));
+    (function(n){ d.addEventListener('click',function(){ hgo(n); }); })(i);
+    hdots.appendChild(d);
+  }
+  function hgo(n){
+    hi=(n+hn)%hn;
+    hs.scrollTo({left:hi*hs.clientWidth,behavior:'smooth'});
+    syncDots();
+  }
+  function syncDots(){
+    for (var j=0;j<hdots.children.length;j++) hdots.children[j].classList.toggle('on',j===hi);
+  }
+  document.getElementById('hcPrev').addEventListener('click',function(){hgo(hi-1);});
+  document.getElementById('hcNext').addEventListener('click',function(){hgo(hi+1);});
+  hs.addEventListener('scroll',function(){
+    var n=Math.round(hs.scrollLeft/hs.clientWidth);
+    if(n!==hi && n>=0 && n<hn){ hi=n; syncDots(); }
+  });
+  setInterval(function(){hgo(hi+1);},5500);
+
+  /* app screenshot strip */
+  var slides = document.getElementById('slides');
+  var step = function(){
+    var s = slides.querySelector('.shot');
     return s ? s.getBoundingClientRect().width + 14 : 200;
   };
-  document.getElementById('prev').addEventListener('click',()=>slides.scrollBy({left:-step(),behavior:'smooth'}));
-  document.getElementById('next').addEventListener('click',()=>slides.scrollBy({left: step(),behavior:'smooth'}));
-  let auto = setInterval(()=>{
+  document.getElementById('prev').addEventListener('click',function(){slides.scrollBy({left:-step(),behavior:'smooth'});});
+  document.getElementById('next').addEventListener('click',function(){slides.scrollBy({left: step(),behavior:'smooth'});});
+  var auto = setInterval(function(){
     if (slides.scrollLeft + slides.clientWidth >= slides.scrollWidth - 4) slides.scrollTo({left:0,behavior:'smooth'});
     else slides.scrollBy({left:step(),behavior:'smooth'});
   },4500);
-  slides.addEventListener('pointerdown',()=>clearInterval(auto));
-  slides.addEventListener('wheel',()=>clearInterval(auto),{passive:true});
+  slides.addEventListener('pointerdown',function(){clearInterval(auto);});
+  slides.addEventListener('wheel',function(){clearInterval(auto);},{passive:true});
 </script>
 </body>
 </html>
