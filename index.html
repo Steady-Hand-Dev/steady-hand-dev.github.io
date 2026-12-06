@@ -235,37 +235,86 @@
 </div>
 
 <script>
-  /* shared full-width carousel */
+  /* seamless infinite carousel: clone first/last slide, reset at edges without animation */
   function setupCarousel(slidesId, dotsId, prevId, nextId, label, interval){
     var el = document.getElementById(slidesId);
     var dots = document.getElementById(dotsId);
     if (!el || !dots) return;
-    var n = el.children.length;
-    var idx = 0;
+    var real = Array.prototype.slice.call(el.children);
+    var n = real.length;
+    if (n < 2) return;
+
+    // clone edges so the next/prev step always moves in one direction
+    var lastClone = real[n-1].cloneNode(true);
+    var firstClone = real[0].cloneNode(true);
+    [lastClone, firstClone].forEach(function(c){
+      c.setAttribute('aria-hidden','true');
+      var imgs = c.getElementsByTagName('img');
+      for (var m=0;m<imgs.length;m++) imgs[m].loading = 'eager';
+    });
+    el.insertBefore(lastClone, real[0]);
+    el.appendChild(firstClone);
+    var total = n + 2;
+
+    var idx = 1;              // 1..n are the real slides, 0 / n+1 are clones
+    var programmatic = false;
+    var resetTimer = null, userTimer = null;
+
     for (var i=0;i<n;i++){
       var d = document.createElement('button');
       d.className = 'hc-dot' + (i===0?' on':'');
       d.setAttribute('aria-label', label + ' ' + (i+1));
-      (function(k){ d.addEventListener('click',function(){ go(k); }); })(i);
+      (function(k){ d.addEventListener('click',function(){ stepTo(k+1); }); })(i);
       dots.appendChild(d);
     }
+    function realIndex(){ return ((idx-1)%n+n)%n; }
     function sync(){
-      for (var j=0;j<dots.children.length;j++) dots.children[j].classList.toggle('on', j===idx);
+      var r = realIndex();
+      for (var j=0;j<dots.children.length;j++) dots.children[j].classList.toggle('on', j===r);
     }
-    function go(k){
-      idx = (k+n)%n;
-      el.scrollTo({left: idx*el.clientWidth, behavior:'smooth'});
+    function jump(i){
+      idx = i;
+      el.scrollTo({left: i*el.clientWidth, behavior:'auto'});
+    }
+    function settle(){
+      if (idx===0) jump(n);
+      else if (idx===n+1) jump(1);
       sync();
     }
+    function stepTo(i){
+      var from = idx;
+      if (from===0) jump(n);
+      else if (from===n+1) jump(1);
+      // a fast double-click may aim past the clone zone: re-aim from the settled position
+      if (i<0 || i>n+1){
+        i = idx + (i - from);
+        if (i<0) i=0;
+        if (i>n+1) i=n+1;
+      }
+      idx = i;
+      programmatic = true;
+      el.scrollTo({left: i*el.clientWidth, behavior:'smooth'});
+      sync();
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function(){ programmatic = false; settle(); }, 520);
+    }
+    function step(dir){ stepTo(idx + dir); }
+
     var pv = document.getElementById(prevId);
     var nx = document.getElementById(nextId);
-    if (pv) pv.addEventListener('click',function(){ go(idx-1); });
-    if (nx) nx.addEventListener('click',function(){ go(idx+1); });
+    if (pv) pv.addEventListener('click',function(){ step(-1); });
+    if (nx) nx.addEventListener('click',function(){ step(1); });
+
     el.addEventListener('scroll',function(){
+      if (programmatic) return;
       var k = Math.round(el.scrollLeft/el.clientWidth);
-      if (k!==idx && k>=0 && k<n){ idx=k; sync(); }
+      if (k>=0 && k<total && k!==idx){ idx=k; sync(); }
+      clearTimeout(userTimer);
+      userTimer = setTimeout(settle, 260);
     });
-    setInterval(function(){ go(idx+1); }, interval);
+
+    jump(1);
+    setInterval(function(){ step(1); }, interval);
   }
   setupCarousel('heroSlides','hcDots','hcPrev','hcNext','Scene',5500);
   setupCarousel('appSlides','appDots','appPrev','appNext','App screen',5500);
